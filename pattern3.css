@@ -1,0 +1,77 @@
+/* ===== RESET ===== */
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    --c: #09f;
+    background-color: #000;
+    animation: hi 150s linear infinite;
+}
+
+/* Rain overlay dots */
+.container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: radial-gradient(
+        ellipse 1.5px 2px at 1.5px 50%,
+        #0000 0,
+        #0000 90%,
+        #000 100%
+    );
+    background-size: 25px 8px;
+}
+
+/* ===== RAIN BACKGROUND ===== */
+.container {
+    background-image:
+        radial-gradient(4px 100px at 0px 235px, var(--c), #0000),
+        radial-gradient(4px 100px at 300px 235px, var(--c), #0000),
+        radial-gradient(1.5px 1.5px at 150px 117.5px, var(--c) 100%, #0000 150%),
+        radial-gradient(4px 100px at 0px 150px, var(--c), #0000),
+        radial-gradient(4px 100px at 300px 150px, var(--c), #0000),
+        radial-gradient(1.5px 1.5px at 150px 75px, var(--c) 100%, #0000 150%);
+
+    background-size:
+        300px 235px,
+        300px 235px,
+        300px 235px,
+        300px 150px,
+        300px 150px,
+        300px 150px;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes hi {
+    from {
+        background-position:
+            0px 0px,
+            3px 0px,
+            151.5px 117.5px,
+            50px 0px,
+            53px 0px,
+            201.5px 75px;
+    }
+    to {
+        background-position:
+            0px 7000px,
+            3px 7000px,
+            151.5px 7117.5px,
+            50px 7000px,
+            53px 7000px,
+            201.5px 7075px;
+    }
+}
